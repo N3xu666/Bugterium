@@ -10,18 +10,11 @@ import { Buffer } from 'node:buffer';
 
 const ALLOWED_BELOW_THRESHOLD = new Set(['info', 'low', 'moderate']);
 
-const VEX_EXCEPTIONS = new Map([
-  [
-    'https://github.com/advisories/GHSA-fc5q-39xc-vjpf',
-    {
-      cve: 'CVE-2026-112366',
-      packageName: 'picomatch',
-      rationale:
-        'Build-time glob ReDoS inside Docusaurus/Webpack bundler only; never exposed to untrusted runtime input or shipped to Cloudflare Pages static output; latest upstream npm release (4.0.7) has no patched version.',
-      reviewAfter: '2026-12-17',
-    },
-  ],
-]);
+// Active VEX exceptions, keyed by advisory URL. Add an entry ONLY when no patched
+// release exists (prefer package.json "overrides" when one does). Entry shape:
+//   ['https://github.com/advisories/GHSA-xxxx-xxxx-xxxx', {
+//     cve: 'CVE-YYYY-NNNNN', packageName: 'pkg', rationale: '...', reviewAfter: 'YYYY-MM-DD' }]
+const VEX_EXCEPTIONS = new Map([]);
 
 async function readStdin() {
   const chunks = [];
